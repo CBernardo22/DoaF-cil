@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DoaFácil - Cadastro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>DoaFácil</h1>
+  </header>
+
+  <div class="caixa caixa-login">
+    <h2>Criar conta</h2>
+    <form id="formCadastro">
+      <label>Nome (pessoa, empresa ou ONG)</label>
+      <input type="text" id="nome" required>
+
+      <label>E-mail</label>
+      <input type="email" id="email" required>
+
+      <label>Telefone</label>
+      <input type="text" id="telefone">
+
+      <label>Senha (mínimo 6 caracteres)</label>
+      <input type="password" id="senha" required>
+
+      <label>Tipo de conta</label>
+      <select id="tipo">
+        <option value="doador">Doador</option>
+        <option value="ong">ONG</option>
+      </select>
+
+      <button type="submit">Cadastrar</button>
+    </form>
+    <p id="msg" class="mensagem"></p>
+    <p>Já tem conta? <a href="index.html">Entrar</a></p>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.getElementById('formCadastro').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await api('/api/usuarios', 'POST', {
+          nome: document.getElementById('nome').value,
+          email: document.getElementById('email').value,
+          telefone: document.getElementById('telefone').value,
+          senha: document.getElementById('senha').value,
+          tipo: document.getElementById('tipo').value
+        });
+        mostrarMensagem('msg', 'Cadastro feito! Redirecionando para o login...', 'sucesso');
+        setTimeout(() => window.location.href = 'index.html', 1500);
+      } catch (erro) {
+        mostrarMensagem('msg', erro.message, 'erro');
+      }
+    });
+  </script>
+</body>
+</html>
